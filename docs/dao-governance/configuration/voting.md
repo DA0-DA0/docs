@@ -28,12 +28,12 @@ Read on to understand how passing threshold and quorum affect each other for sin
 
 If your DAO has a quorum set, the passing threshold is only calculated among **those who voted `Yes` or `No`**. `Abstain` votes count towards the quorum, but not towards the passing threshold.
 
-For example, with a quorum of 40% and a passing threshold of 75%, a proposal could pass with only 30% of the total voting power having voted `Yes`. Imagine: 40% of the total voting power votes on the proposal, with 30% voting `Yes` and 10% voting `No`. Quorum is met. Of the `Yes` and `No` votes, 75% (30 out of 40) are `Yes`, so the proposal passes, even though only 30% of the _total_ voting power voted `Yes`.
+For example, with a quorum of 40% and a passing threshold of 75%, a proposal could pass with only 30% of the total voting power having voted `Yes`. Imagine: 40% of the total voting power votes on the proposal, with 30% voting `Yes` and 10% voting `No`. Quorum is met. Of the `Yes` and `No` votes, 75% (30 out of 40) are `Yes`, so the proposal passes once voting ends, even though only 30% of the _total_ voting power voted `Yes`.
 
 Now imagine the same proposal, but with 15% voting `Yes`, 5% voting `No`, and 20% voting `Abstain`. Quorum is still met, since all 40% of the votes count towards it. `Yes` makes up 75% (15 out of 20) of the `Yes` and `No` votes, so the proposal passes once voting ends, even though only 15% of the _total_ voting power voted `Yes`.
 
 {% hint style="info" %}
-If voting is still open, a proposal with a quorum can only pass early once the passing threshold is met among all voting power except `Abstain` votes, since the outcome can no longer change. In the second example above, that would require 60% of the total voting power to vote `Yes` (75% of the 80% that did not abstain), so the proposal only passes when voting ends.
+If voting is still open, a proposal with a quorum can only pass early once the passing threshold is met among all voting power except `Abstain` votes, since the outcome can no longer change. In the second example above, for instance, that would require 60% of the total voting power to vote `Yes` (75% of the 80% that did not abstain), so the proposal only passes when voting ends.
 {% endhint %}
 
 Setting quorum to 0% means that any single voter can pass a proposal by themself. _This is different from disabling quorum._
@@ -53,7 +53,7 @@ With abstentions, the threshold is calculated among the remaining voting power. 
 If the passing threshold is set to majority, `Yes` must be more than 50% of all voting power except `Abstain` votes.
 
 {% hint style="info" %}
-**Why does `Abstain` work this way?** `Abstain` means "present, but neutral." With an absolute threshold, every bit of voting power that does not vote `Yes` already works against the proposal. If `Abstain` stayed in the calculation, it would have exactly the same effect as voting `No` or not voting at all, so there would be no reason for the option to exist. Removing `Abstain` votes from the calculation is what lets members participate without taking a side. This behavior is inherited from the [cw3 spec](https://github.com/CosmWasm/cw-plus/tree/main/packages/cw3), which DAO DAO's voting is based on.
+**Why does `Abstain` work this way?** `Abstain` means "present, but neutral." With an absolute threshold, every bit of voting power that does not vote `Yes` already works against the proposal. If `Abstain` stayed in the calculation, it would have exactly the same effect as voting `No` or not voting at all, so there would be no reason for the option to exist. Removing `Abstain` votes from the calculation is what lets members participate without taking a side. This behavior matches the [cw3 proposal logic](https://github.com/CosmWasm/cw-plus/blob/main/packages/cw3/src/proposal.rs) in cw-plus, which DAO DAO's voting is based on.
 {% endhint %}
 
 {% hint style="warning" %}
